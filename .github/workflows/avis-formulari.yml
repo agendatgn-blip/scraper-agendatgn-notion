@@ -1,0 +1,30 @@
+name: Avís formulari d'activitats (cada 15 min)
+
+# Detecta les activitats que entren pel formulari web "Envia la teva activitat"
+# (agendatgn.cat/o/envia → INBOX AGENDA), les marca com a "Formulari" +
+# "Pendent revisar" i n'envia un avís per Telegram.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: avis-formulari
+  cancel-in-progress: false
+
+jobs:
+  avis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Avís d'activitats noves del formulari
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_INBOX_DATASOURCE_ID: ${{ secrets.NOTION_INBOX_DATASOURCE_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python inbox_sync/avis_formulari.py
