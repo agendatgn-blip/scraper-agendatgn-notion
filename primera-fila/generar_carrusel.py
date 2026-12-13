@@ -34,8 +34,8 @@ h1{font-size:112px;letter-spacing:-1px}h2{font-size:76px}.pink{color:#d60072}
 .date{background:#ffd600;font-size:34px;font-weight:800;text-align:center;padding:15px}.footer{margin-top:auto;border-top:4px solid currentColor;padding-top:12px;display:flex;justify-content:space-between;font-size:19px;font-weight:800;letter-spacing:1px}
 .cta{background:#1039ae;color:white;justify-content:space-between}.cta .brand{border-color:white}.cta h1{font-size:120px;color:#ffd600}.cta p{font-size:46px;font-weight:800;line-height:1.15}.cta .keyword{background:#f50088;padding:24px;text-align:center;font-family:Anton,sans-serif;font-size:108px;line-height:1.05}.cta .date{color:#1039ae}
 .events{gap:20px}.events h2{border-left:16px solid #f50088;padding-left:18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;flex:1;min-height:0;align-content:start}
-.event{height:442px;display:flex;flex-direction:column;border:3px solid #1039ae;min-width:0;background:#faf4e9}
-.photo{height:234px;flex-shrink:0;overflow:hidden}.event-info{padding:10px 14px;display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;overflow-wrap:anywhere}
+.event{height:420px;display:flex;flex-direction:column;border:3px solid #1039ae;min-width:0;background:#faf4e9}
+.photo{height:210px;flex-shrink:0;overflow:hidden}.event-info{padding:10px 14px;display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;overflow-wrap:anywhere}
 .when{background:#ffd600;font-size:22px;font-weight:800;align-self:flex-start;padding:4px 8px}.event-title{font-size:31px;font-weight:800;line-height:1.08}.meta{font-size:23px;line-height:1.15}.cat{font-size:18px;color:#d60072;font-weight:800;text-transform:uppercase;margin-top:auto}
 .end{background:#f50088;color:white;justify-content:space-between}.end .brand{border-color:white}.end h1{font-size:110px}.end .keyword{background:#1039ae;color:white}.end .date{color:#1039ae}
 """
@@ -80,9 +80,12 @@ def render(ed,out):
     groups=list(select_groups(ed))
     n=len(groups)+3
     date=e(dates_txt(ed["ini"],ed["fi"]))
+    words=info["hook"].split()
+    split=max(1,len(words)//2)
+    headline=e(" ".join(words[:split]))+" <span class=\"pink\">"+e(" ".join(words[split:]))+"</span>"
     img=nd.imatge_data_uri(info["imatge"]) if info["imatge"] else None
     slides=[f"""<section class="slide">{brand()}<div class="kicker">MÚSICA · TEATRE · CINEMA · I MÉS</div>
-<h1>{e(info['hook'])}</h1><p class="subtitle">{e(info['subtitol'])}</p>
+<h1>{headline}</h1><p class="subtitle">{e(info['subtitol'])}</p>
 <div class="hero">{photo(img,'Agenda cultural de Tarragona')}</div><div class="date">{date}</div>{footer(1,n)}</section>""",
     f"""<section class="slide cta">{brand()}<h1>NO ET QUEDIS<br>A CASA!</h1><p>{e(info['subtitol'])}</p>
 <div class="keyword">ESCRIU AGENDA</div><p>I t’enviem l’agenda completa en PDF. Gratis!</p><div class="date">{date}</div>{footer(2,n)}</section>"""]
