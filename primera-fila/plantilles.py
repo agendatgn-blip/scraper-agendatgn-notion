@@ -106,6 +106,62 @@ a { color:inherit; text-decoration:none; }
 .lloc-link { text-decoration:underline;text-underline-offset:2px; }
 .v2-day .foot { font-size:10px; }
 .pg:not(.v2-day) { gap:10px; }
+
+/* 2.1: portada editorial variable, basada en la maqueta aprovada. */
+.pg.cover-v21 { padding:24px 30px 24px;gap:8px; }
+.cover-top { display:flex;align-items:center;gap:15px;flex-shrink:0; }
+.cover-top b { font-size:22px;border-bottom:5px solid var(--rosa);font-style:italic; }
+.cover-top span { font-size:10px;font-weight:800;letter-spacing:1.4px; }
+.cover-mast { font-family:Anton,sans-serif;font-size:117px;line-height:1.02;letter-spacing:-1px;text-shadow:4px 4px var(--rosa);border-left:16px solid var(--rosa);padding-left:12px;white-space:nowrap; }
+.cover-sub { font-size:11px;font-weight:800;letter-spacing:2px;text-align:center; }
+.cover-date { display:flex;align-items:stretch;background:var(--blau);color:white;min-height:44px; }
+.cover-date b { flex:1;font-size:25px;padding:8px 14px; }
+.cover-date strong { background:var(--rosa);font-size:35px;padding:2px 22px; }
+.cover-tags { display:flex;justify-content:space-between;gap:5px; }
+.cover-tags span { border:1.5px solid var(--blau);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:800; }
+.cover-stage { display:flex;gap:12px;align-items:stretch;flex:1;min-height:0;position:relative; }
+.reverse .cover-stage { flex-direction:row-reverse; }
+.cover-main { width:68%;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden; }
+.cover-main:before { content:'';position:absolute;z-index:-1;background:var(--accent);width:95%;aspect-ratio:1;border-radius:50%;transform:rotate(-8deg); }
+.cover-main img { width:100%;height:100%;object-fit:contain;display:block; }
+.collage .cover-main img { mix-blend-mode:multiply; }
+.retall .cover-main img { mix-blend-mode:normal; }
+.fotografic .cover-main img { object-fit:cover;mix-blend-mode:normal; }
+.fotografic .cover-main { border:3px solid var(--blau); }
+.illustracio .cover-main:before { border-radius:22%;transform:rotate(-12deg); }
+.cover-missing { width:100%;height:100%; }
+.cover-side { flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0; }
+.cover-stage.solo .cover-main { width:100%; }
+.cover-stage.solo .cover-side { display:none; }
+.cover-teaser { display:flex;flex-direction:column;min-height:0;flex:1;max-height:160px;border:2px solid var(--blau);transform:rotate(-2deg);background:var(--crema); }
+.cover-teaser:nth-child(2) { transform:rotate(2deg); }
+.cover-teaser .media { height:47%;min-height:54px; }
+.cover-teaser .media img { filter:none;mix-blend-mode:normal; }
+.cover-teaser .tcat { font-size:18px!important; }
+.cover-teaser-text { padding:4px 7px;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere; }
+.cover-teaser-text b { font-size:15px;line-height:1.05;font-weight:800;text-transform:uppercase;background:var(--groc);padding:3px 4px;align-self:flex-start; }
+.cover-teaser-text span { font-size:11px;line-height:1.12;font-weight:700; }
+.cover-bottom { border-top:3px solid var(--blau);font-family:Anton,sans-serif;font-size:39px;text-align:center;white-space:nowrap; }
+.cover-slogan { align-self:center;background:var(--groc);font-size:13px;font-weight:800;letter-spacing:2px;padding:7px 22px; }
+.v21-hero { min-height:200px; }
+.v21-hero .media { width:46%;min-height:200px; }
+.v21-hero .v2-title { font-size:23px; }
+.v21-blurb { font-size:13px;line-height:1.3;color:var(--tinta); }
+.v21-pair { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex-shrink:0; }
+.v21-small { min-height:0; }
+.v21-small .media { width:42%;min-height:0;aspect-ratio:4/5;align-self:stretch; }
+.v21-small .v2-feature-info { padding:7px;gap:4px; }
+.v21-small .v2-title { font-size:15px; }
+.v21-small .cat { font-size:9px;white-space:normal; }
+.v21-small .hora { font-size:12px; }
+.v21-small .v2-meta { font-size:11px; }
+.v21-small .media.tipus .tcat { font-size:19px!important; }
+.v2-day.continuacio .hdr { height:64px; }
+.v2-day.continuacio .hdr .bar { height:64px; }
+.v2-day.continuacio .hdr .big { font-size:38px!important; }
+.v2-day.continuacio .stamp { width:64px;height:64px; }
+.v2-day.continuacio .stamp b { font-size:28px!important; }
+.v2-day.continuacio .stamp small { font-size:8px; }
 """
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Anton&'
@@ -160,17 +216,32 @@ def media(img, h=None, w=None, cat=""):
 # ---------------------------------------------------------------- 1 · portada
 def portada(ctx, ed):
     img = ed.get("portada_uri")
-    foto = (f'<img src="{img}" style="width:100%;height:100%;object-fit:cover;display:block">' if img
-            else '<div class="hatch-p" style="width:100%;height:100%"></div>')
-    return f"""<section class="pg" style="padding:34px 44px 30px;align-items:center;gap:10px">
-<span style="font-family:'Anton',sans-serif;font-size:124px;line-height:1;text-shadow:5px 5px 0 var(--rosa);white-space:nowrap">PRIMERA FILA</span>
-<span style="font-weight:800;font-size:13px;letter-spacing:.34em">EL NEWSLETTER DE L'AGENDA NO OFICIAL DE TARRAGONA</span>
-<div style="display:flex;justify-content:space-between;align-items:center;width:706px;background:var(--blau);color:var(--crema);padding:8px 16px;margin-top:6px">
-<span class="bowl" style="font-size:22px">{e(ctx["dates"])}</span><span class="mono" style="font-size:13px;letter-spacing:.12em">{e(ed["numero"].upper())}</span></div>
-<div style="width:706px;height:545px;margin-top:10px;border:4px solid var(--blau);box-shadow:12px 12px 0 var(--rosa);overflow:hidden;flex-shrink:0">{foto}</div>
-<span style="font-family:'Anton',sans-serif;font-size:50px;line-height:1.05;padding-top:22px;white-space:nowrap">DIJOUS DIVENDRES CAP DE SETMANA</span>
-<span style="background:var(--groc);font-weight:800;font-size:16px;letter-spacing:.3em;padding:6px 14px">ESTIMA LA CULTURA · ESTIMA TARRAGONA</span>
-</section>"""
+    estil = ed.get("estil_portada", "Automàtic")
+    if estil == "Automàtic":
+        estil = "Collage"
+    color = {"Rosa": "#F50088", "Blau": "#1F4FC1", "Groc": "#FFD60A"}.get(ed.get("color_portada"))
+    if not color:
+        color = ["#F50088", "#FFD60A", "#1F4FC1"][sum(ord(ch) for ch in str(ed.get("numero", ""))) % 3]
+    dreta = ed.get("composicio_portada") == "Protagonista dreta"
+    cls = {"Collage": "collage", "Fotogràfic": "fotografic", "Il·lustració": "illustracio"}.get(estil, "collage")
+    foto = f'<img src="{img}" alt="Imatge de portada">' if img else '<div class="hatch-p cover-missing"></div>'
+    cards = []
+    for a in ed.get("destacats_portada", []):
+        titol = a.get("titol_curt") or a["nom"]
+        subtitol = a.get("subtitol") or " · ".join(v for v in [a.get("cat"), a.get("lloc")] if v)
+        visual = media(a.get("img"), cat=a.get("cat") or categoria(a))
+        cards.append(f"""<a class="cover-teaser" href="#dia-{a['dia'].isoformat() if a.get('dia') else 'agenda'}">{visual}
+<div class="cover-teaser-text"><b>{e(titol)}</b><span>{e(subtitol)}</span></div></a>""")
+    retall = " retall" if ed.get("tractament_portada") == "Retall sense fons" else ""
+    return f"""<section class="pg cover-v21 {cls}{' reverse' if dreta else ''}{retall}" style="--accent:{color}">
+<div class="cover-top"><b>AgendaTGN</b><span>ESPECTACLES / EXPOS / MÚSICA / TEATRE / CINEMA / PLANS</span></div>
+<div class="cover-mast">PRIMERA FILA</div>
+<div class="cover-sub">EL NEWSLETTER DE L’AGENDA NO OFICIAL DE TARRAGONA</div>
+<div class="cover-date"><b>{e(ctx["dates"])}</b><strong>{e(str(ed["numero"]))}</strong></div>
+<div class="cover-tags"><span>CULTURA</span><span>MÚSICA</span><span>FAMÍLIA</span><span>EXPOSICIONS</span><span>PLANS</span></div>
+<div class="cover-stage{' solo' if not cards else ''}"><div class="cover-main">{foto}</div><div class="cover-side">{''.join(cards)}</div></div>
+<div class="cover-bottom">DIJOUS · DIVENDRES · CAP DE SETMANA</div>
+<div class="cover-slogan">ESTIMA LA CULTURA · ESTIMA TARRAGONA</div></section>"""
 
 
 # ---------------------------------------------------------------- 2 · canal
@@ -266,15 +337,20 @@ def ubicacio(a):
     return e(lloc)
 
 
-def fitxa_destacada(a, nums):
+def fitxa_destacada(a, nums, principal=False):
     hora = a.get("hora_curta") or a.get("hora") or "Hora per confirmar"
     preu = a.get("preu") or "Preu per confirmar"
-    img = media(a.get("img"), cat=a.get("cat") or categoria(a)) if a.get("img") else ""
+    img = media(a.get("img"), cat=a.get("cat") or categoria(a))
     num = nums.get(a["id"])
     pin = f'<span class="pin">{num}</span>' if num else ""
-    return f"""<div class="v2-feature" data-act="{e(a["id"])}">{img}
+    desc = a.get("subtitol") or a.get("descripcio") or ""
+    if len(desc) > 280:
+        desc = desc[:277].rsplit(" ", 1)[0] + "…"
+    blurb = f'<div class="v21-blurb">{e(desc)}</div>' if principal and desc else ""
+    titol = a.get("titol_curt") or a["nom"]
+    return f"""<div class="v2-feature {'v21-hero' if principal else 'v21-small'}" data-act="{e(a["id"])}">{img}
 <div class="v2-feature-info"><div class="chips">{pin}<span class="hora">{e(hora)}</span><span class="cat">{e(a.get("cat") or categoria(a))}</span></div>
-<div class="v2-title">{e(a["nom"])}</div>
+<div class="v2-title">{e(titol)}</div>{blurb}
 <div class="v2-meta">{ubicacio(a)} · <b>{e(preu)}</b> {boto_entrades(a.get("reserva"))}</div></div></div>"""
 
 
@@ -296,7 +372,12 @@ def pagina_dia(ctx, dia, acts, continuacio, nums):
     files = []
     if destacades:
         files.append('<div class="v2-label">ELS PLANS DESTACATS DEL DIA</div>')
-        files.extend(fitxa_destacada(a, nums) for a in destacades)
+        files.append(fitxa_destacada(destacades[0], nums, principal=True))
+        for i in range(1, len(destacades), 2):
+            cards = "".join(fitxa_destacada(a, nums) for a in destacades[i:i+2])
+            files.append(f'<div class="v21-pair">{cards}</div>')
+    if resta:
+        files.append('<div class="v2-label">LA RESTA DEL DIA</div>')
     anterior = None
     for a in resta:
         cat = categoria(a)
@@ -305,7 +386,7 @@ def pagina_dia(ctx, dia, acts, continuacio, nums):
             anterior = cat
         files.append(fila_dia(a, nums))
     chip = f"{ctx['n_dia'][dia]} activitats d’oci i cultura"
-    return f"""<section class="pg v2-day" data-day="{dia.isoformat()}">
+    return f"""<section class="pg v2-day" data-day="{dia.isoformat()}" id="dia-{dia.isoformat()}">
 <div class="cats">AGENDA TGN · ESPECTACLES / EXPOS / MÚSICA / TEATRE / CINEMA / PLANS</div>
 {capcalera(DIES[dia.weekday()], chip, str(dia.day), MESOS[dia.month - 1].upper(), mida=59)}
 <div class="v2-body">{''.join(files)}</div>
