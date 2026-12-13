@@ -1,0 +1,40 @@
+name: Primera Fila · carrusel editorial (prova)
+on:
+  workflow_dispatch:
+    inputs:
+      edicio:
+        description: "URL o ID de l'edició (buit = edició 86 de prova)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  carrusel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: primera-fila
+    env:
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: carrusel-editorial
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Instal·lar
+        run: |
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Generar carrusel sense publicar
+        env:
+          EDICIO: ${{ inputs.edicio }}
+        run: python generar_carrusel.py --edicio "${EDICIO:-4235d017-2af5-80ef-9d55-c52095142577}"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: carrusel-editorial
+          path: primera-fila/sortida-carrusel/
+          if-no-files-found: error
