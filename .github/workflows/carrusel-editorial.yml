@@ -34,7 +34,8 @@ jobs:
           EDICIO: ${{ inputs.edicio }}
         run: python generar_carrusel.py --edicio "${EDICIO:-4235d017-2af5-80ef-9d55-c52095142577}"
       - uses: actions/upload-artifact@v6
+        if: always()
         with:
           name: carrusel-editorial
           path: primera-fila/sortida-carrusel/
-          if-no-files-found: error
+          if-no-files-found: warn
