@@ -18,3 +18,12 @@ Comunitat · Mapa + zoom + llista de llocs de la setmana · Contraportada (ofert
 pip install -r requirements.txt && python -m playwright install chromium
 set NOTION_TOKEN=...   (Windows)   ·   export NOTION_TOKEN=...   (Mac/Linux)
 python generar_pdf.py --edicio "URL de l'edició" --local
+
+
+## Primera Fila 2.0 — prova segura
+Format 210 × 262,5 mm (4:5). Fins a 3 destacades per dia, prioritzant les que tenen imatge i l'ordre horari. La resta s'agrupa per Categoria, hora ascendent. Publicitat agrupada al final. No es canvien els camps de Notion. Preus absents: per confirmar.
+
+```bash
+python generar_pdf.py --edicio 4235d017-2af5-80ef-9d55-c52095142577 --local
+```
+A GitHub Actions, obre el workflow Primera Fila · generar PDF, selecciona la branca `primera-fila-v2` i executa manualment amb l'edició buida (86 per defecte). El PDF és un artefacte de prova: no s'envia per Telegram, no es puja a Drive ni s'actualitza Notion. No fusionar a main fins a revisar el PDF, pàgines, enllaços i activitats.
