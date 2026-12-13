@@ -243,6 +243,17 @@ a { color:inherit; text-decoration:none; }
 .cover-teaser-text { min-height:0; padding:6px 8px 5px; gap:4px; }
 .cover-teaser-text b { margin-top:-14px; font-size:14px; line-height:1.04; padding:3px 5px; overflow-wrap:anywhere; }
 .cover-teaser-text span { font-size:10px; line-height:1.13; }
+
+/* 2.3: avançament editorial, sense modificar les pàgines aprovades. */
+.proxim-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+.proxim-card { display:flex;flex-direction:column;border:2px solid var(--blau);height:345px;min-width:0;padding:8px;gap:7px; }
+.proxim-card .media { width:100%;height:174px;flex-shrink:0; }
+.proxim-card .media img { object-fit:cover;filter:none;mix-blend-mode:normal; }
+.proxim-info { display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;overflow-wrap:anywhere; }
+.proxim-date { background:var(--groc);font-size:15px;font-weight:800;padding:4px 8px;align-self:flex-start; }
+.proxim-title { font-family:Archivo,sans-serif;font-size:20px;line-height:1.08;font-weight:800; }
+.proxim-meta { font-size:13px;line-height:1.2; }
+.proxim-links { margin-top:auto; }
 """
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Anton&'
@@ -525,6 +536,27 @@ def pagina_expos(ctx, grups):
 {boto_entrades(x.get("reserva"))}</div></div>"""
     return f"""<section class="pg">{capcalera("EXPOS", "Índex d'exposicions a Tarragona", "ART", "I MÉS")}
 <div style="display:flex;flex-direction:column;gap:6px">{cos}</div>{peu(ctx)}</section>"""
+
+
+
+def pagina_proximament(ctx, acts, numero, total):
+    cards = []
+    for a in acts:
+        dia = a["dia"]
+        quan = f"{dia.day} {MESOS[dia.month - 1].upper()} {dia.year}"
+        if a.get("fi") and a["fi"] > dia:
+            fi = a["fi"]
+            quan += f" – {fi.day} {MESOS[fi.month - 1].upper()} {fi.year}"
+        foto = media(a.get("img"), cat=a.get("cat") or categoria(a))
+        tit = a.get("titol_curt") or a["nom"]
+        cards.append(f"""<div class="proxim-card" data-futur="{e(a['id'])}">{foto}
+<div class="proxim-info"><span class="proxim-date">{e(quan)}</span>
+<div class="proxim-title">{e(tit)}</div>
+<div class="proxim-meta">{e(a.get("hora") or "")} · {e(a.get("lloc") or "Lloc per confirmar")}</div>
+<div class="proxim-meta">{e(a.get("preu") or "Preu per confirmar")}</div>
+<div class="proxim-links">{boto_entrades(a.get("reserva"))}</div></div></div>""")
+    return f"""<section class="pg proxim-pg">{capcalera("PRÒXIMAMENT", "Reserva't la data", "TGN", f"{numero}/{total}", mida=57)}
+<div class="proxim-grid">{''.join(cards)}</div>{peu(ctx)}</section>"""
 
 
 # ---------------------------------------------------------------- museus
