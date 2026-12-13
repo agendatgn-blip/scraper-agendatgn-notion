@@ -208,7 +208,7 @@ def muntar(ed, mapa_dades, mapa_dir):
                 pagines.append(T.pagina_llocs(ctx, tros))
 
     # Pròximament: quatre fitxes com a màxim per pàgina; no hi ha límit total.
-    trossos_futurs = repartir(futurs, 4)
+    trossos_futurs = repartir(futurs, 4) if futurs else []
     for i, tros in enumerate(trossos_futurs, 1):
         pagines.append(T.pagina_proximament(ctx, tros, i, len(trossos_futurs)))
     print(f"Pròximament: {len(futurs)} activitats")
