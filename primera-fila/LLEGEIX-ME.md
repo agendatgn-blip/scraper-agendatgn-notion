@@ -27,3 +27,8 @@ Format 210 × 262,5 mm (4:5). Totes les activitats marcades com a Destacada a No
 python generar_pdf.py --edicio 4235d017-2af5-80ef-9d55-c52095142577 --local
 ```
 A GitHub Actions, obre el workflow Primera Fila · generar PDF, selecciona la branca `primera-fila-v2` i executa manualment amb l'edició buida (86 per defecte). El PDF és un artefacte de prova: no s'envia per Telegram, no es puja a Drive ni s'actualitza Notion. No fusionar a main fins a revisar el PDF, pàgines, enllaços i activitats.
+
+
+## Primera Fila 2.1 — direcció artística i portada
+A l'edició de Notion, tria una activitat vinculada a cadascun dels tres camps Destacat portada 1, 2 i 3. No es fan seleccions automàtiques si estan buits. Estil portada: Automàtic (collage), Collage, Fotogràfic o Il·lustració. Color protagonista: Automàtic (segons número d'edició), Rosa, Blau o Groc. Composició: protagonista esquerra per defecte o protagonista dreta. Tractament imatge: Original o Retall sense fons (requereix pujar una imatge ja transparent, no elimina el fons automàticament).
+A Activitats, marca Destacada i assigna Ordre destacat dia (1 = principal; els números següents ordenen la resta, sense límit). Si no hi ha ordre, es fa servir l'hora. Títol curt PDF i Subtítol PDF són opcionals. Hero horitzontal amb descripció, parelles de targetes amb fotografia 4:5 i text lateral, llista compacta per categoria i hora, continuacions amb capçalera reduïda. Totes les ofertes al final. No activar a main fins a validar la prova.
