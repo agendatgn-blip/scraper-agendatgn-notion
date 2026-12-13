@@ -186,7 +186,7 @@ def preu_text(p):
         return t
     n = P(p, "Preu")
     if n is None:
-        return "Gratuït"   # criteri AgendaTGN: si no consta preu, és gratuït
+        return "Preu per confirmar"
     try:
         return "Gratuït" if float(n) == 0 else f"{float(n):g} €"
     except (TypeError, ValueError):
@@ -194,7 +194,7 @@ def preu_text(p):
 
 
 def hora_curta(h):
-    m = re.search(r"(\d{1,2})[:.h](\d{2})?", h or "")
+    m = re.search(r"(?<!\d)(\d{1,2})(?:\s*[:.]\s*(\d{2})|\s*h\b|\s*$)", h or "")
     if not m:
         return ""
     hh, mm = int(m.group(1)), int(m.group(2) or 0)
@@ -204,7 +204,7 @@ def hora_curta(h):
 
 
 def minuts(h):
-    m = re.search(r"(\d{1,2})[:.h](\d{2})?", h or "")
+    m = re.search(r"(?<!\d)(\d{1,2})(?:\s*[:.]\s*(\d{2})|\s*h\b|\s*$)", h or "")
     if not m:
         return 99 * 60
     hh = int(m.group(1))
@@ -224,6 +224,8 @@ def _activitat(p, llocs, llocs_entrades):
         "hora": P(p, "Hora") or "", "lloc": lloc_nom, "municipi": P(p, "Municipi") or "",
         "cat": P(p, "Etiqueta PDF", "Categoria") or "", "categoria": P(p, "Categoria") or "",
         "preu": preu_text(p), "descripcio": P(p, "Descripció") or "",
+        "ordre_destacat": P(p, "Ordre destacat dia"),
+        "titol_curt": P(p, "Títol curt PDF") or "", "subtitol": P(p, "Subtítol PDF") or "",
         "destacada": bool(P(p, "Destacada")), "festa": P(p, "Festa / barri") or "",
         "imatges": P(p, "Imatge") or [],
         "reserva": entrades_llocs.resol(
@@ -320,6 +322,24 @@ def carregar_edicio(n, edicio_id=None, estat="Maquetant"):
     acts = [_activitat(p, llocs, llocs_entrades)
             for p in n.query(DS_ACTIVITATS, {"property": "Edició Primera Fila", "relation": {"contains": ed["id"]}})]
     dades["activitats"] = acts
+    per_id = {a["id"]: a for a in acts}
+    dades["destacats_portada"] = []
+    vistos = set()
+    for pos in range(1, 4):
+        rel = P(ed, f"Destacat portada {pos}") or []
+        if len(rel) > 1:
+            raise ValueError(f"Tria només una activitat a Destacat portada {pos}")
+        if not rel:
+            continue
+        aid = rel[0]
+        if aid not in per_id or aid in vistos:
+            raise ValueError(f"Destacat portada {pos}: activitat duplicada o no vinculada a l’edició")
+        vistos.add(aid)
+        dades["destacats_portada"].append(per_id[aid])
+    dades["estil_portada"] = P(ed, "Estil portada") or "Automàtic"
+    dades["color_portada"] = P(ed, "Color protagonista") or "Automàtic"
+    dades["tractament_portada"] = P(ed, "Tractament imatge") or "Original"
+    dades["composicio_portada"] = P(ed, "Composició") or "Automàtica"
 
     # Totes les exposicions obertes aquella setmana (encara que no estiguin vinculades a l'edició)
     dades["expos_setmana"] = expos_obertes(n, dades["ini"], dades["fi"], llocs, llocs_entrades) if dades["ini"] else []
@@ -357,7 +377,7 @@ def carregar_edicio(n, edicio_id=None, estat="Maquetant"):
             contra = item
         else:
             ofertes.append(item)
-    dades["ofertes"] = ofertes[:10]
+    dades["ofertes"] = ofertes
     dades["contraportada"] = contra
 
     # Índex de museus i espais
