@@ -24,18 +24,18 @@ GROUPS = [
 CSS = """
 *{box-sizing:border-box}body{margin:0;background:#faf4e9;color:#1039ae;font-family:Archivo,Arial,sans-serif}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;padding:54px 60px 48px;display:flex;flex-direction:column;gap:22px;background:#faf4e9}
-.brand{font-size:30px;font-weight:800;letter-spacing:-1px;border-bottom:5px solid #1039ae;padding-bottom:15px;display:flex;justify-content:space-between;align-items:center}
+.brand{flex-shrink:0;font-size:30px;font-weight:800;letter-spacing:-1px;border-bottom:5px solid #1039ae;padding-bottom:15px;display:flex;justify-content:space-between;align-items:center}
 .brand small{font-size:20px;letter-spacing:2px}.brand b{border-bottom:7px solid #f50088}
-h1,h2,p{margin:0}h1,h2{font-family:Anton,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.04}
-h1{font-size:112px;letter-spacing:-1px}h2{font-size:76px}.pink{color:#d60072}
-.kicker{font-size:25px;font-weight:800;letter-spacing:3px}.subtitle{font-size:38px;line-height:1.1;font-weight:800;border-left:15px solid #f50088;padding-left:22px}
-.hero{flex:1;min-height:0;position:relative;overflow:hidden;background:#1039ae;clip-path:polygon(0 2%,13% 0,27% 2%,40% 0,60% 2%,75% 0,100% 1%,100% 98%,87% 100%,70% 98%,54% 100%,35% 98%,17% 100%,0 98%)}
-.hero img,.photo img{width:100%;height:100%;object-fit:cover;display:block}.placeholder{height:100%;display:grid;place-items:center;background:#1039ae;color:#fff;font-size:32px;font-weight:800;text-align:center;padding:20px}
-.date{background:#ffd600;font-size:34px;font-weight:800;text-align:center;padding:15px}.footer{margin-top:auto;border-top:4px solid currentColor;padding-top:12px;display:flex;justify-content:space-between;font-size:19px;font-weight:800;letter-spacing:1px}
+h1,h2,p{margin:0;min-width:0;overflow-wrap:anywhere}h1,h2{font-family:Anton,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.04}
+h1{flex-shrink:0;font-size:112px;letter-spacing:-1px}h2{flex-shrink:0;font-size:76px}.pink{color:#d60072}
+.kicker{flex-shrink:0;font-size:25px;font-weight:800;letter-spacing:3px}.subtitle{flex-shrink:0;font-size:38px;line-height:1.1;font-weight:800;border-left:15px solid #f50088;padding-left:22px}
+.hero{flex:1 1 0;min-height:0;position:relative;overflow:hidden;background:#1039ae;clip-path:polygon(0 2%,13% 0,27% 2%,40% 0,60% 2%,75% 0,100% 1%,100% 98%,87% 100%,70% 98%,54% 100%,35% 98%,17% 100%,0 98%)}
+ .hero img{position:absolute;inset:0}.hero img,.photo img{width:100%;height:100%;object-fit:cover;display:block}.placeholder{height:100%;display:grid;place-items:center;background:#1039ae;color:#fff;font-size:32px;font-weight:800;text-align:center;padding:20px}
+.date{flex-shrink:0;background:#ffd600;font-size:34px;font-weight:800;text-align:center;padding:15px}.footer{flex-shrink:0;margin-top:auto;border-top:4px solid currentColor;padding-top:12px;display:flex;justify-content:space-between;font-size:19px;font-weight:800;letter-spacing:1px}
 .cta{background:#1039ae;color:white;justify-content:space-between}.cta .brand{border-color:white}.cta h1{font-size:120px;color:#ffd600}.cta p{font-size:46px;font-weight:800;line-height:1.15}.cta .keyword{background:#f50088;padding:24px;text-align:center;font-family:Anton,sans-serif;font-size:108px;line-height:1.05}.cta .date{color:#1039ae}
 .events{gap:20px}.events h2{border-left:16px solid #f50088;padding-left:18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;flex:1;min-height:0;align-content:start}
-.event{height:420px;display:flex;flex-direction:column;border:3px solid #1039ae;min-width:0;background:#faf4e9}
-.photo{height:210px;flex-shrink:0;overflow:hidden}.event-info{padding:10px 14px;display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;overflow-wrap:anywhere}
+.event{height:400px;display:flex;flex-direction:column;border:3px solid #1039ae;min-width:0;background:#faf4e9}
+.photo{height:190px;flex-shrink:0;overflow:hidden}.event-info{padding:10px 14px;display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;overflow-wrap:anywhere}
 .when{background:#ffd600;font-size:22px;font-weight:800;align-self:flex-start;padding:4px 8px}.event-title{font-size:31px;font-weight:800;line-height:1.08}.meta{font-size:23px;line-height:1.15}.cat{font-size:18px;color:#d60072;font-weight:800;text-transform:uppercase;margin-top:auto}
 .end{background:#f50088;color:white;justify-content:space-between}.end .brand{border-color:white}.end h1{font-size:110px}.end .keyword{background:#1039ae;color:white}.end .date{color:#1039ae}
 """
@@ -111,9 +111,18 @@ def render(ed,out):
                   t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)-1)+'px';
               }
             }""")
-            issues=page.evaluate("""() => {const s=document.querySelector('.slide'),r=s.getBoundingClientRect();return [...s.children,...document.querySelectorAll('.event-info')].some(x=>x.getBoundingClientRect().bottom>r.bottom+1||x.scrollHeight>x.clientHeight+3||x.scrollWidth>x.clientWidth+3)}""")
+            issues=page.evaluate("""() => {
+              const s=document.querySelector('.slide'),r=s.getBoundingClientRect();
+              const end=r.bottom-parseFloat(getComputedStyle(s).paddingBottom);
+              return [...s.children,...s.querySelectorAll('.event,.event-info')].filter(x=>{
+                const b=x.getBoundingClientRect();
+                return b.bottom>end+3 || b.right>r.right+1 || b.left<r.left-1 ||
+                  (!x.matches('.hero,.photo') && (x.scrollHeight>x.clientHeight+4 || x.scrollWidth>x.clientWidth+4));
+              }).map(x=>({classe:x.className||x.tagName, text:x.textContent.slice(0,100), height:x.clientHeight, scroll:x.scrollHeight}));
+            }""")
             if issues:
-                raise RuntimeError(f"Slide {i}: contingut desbordat; revisa els textos curts a Notion")
+                page.locator(".slide").screenshot(path=str(out/f"error-{i:02}.png"),animations="disabled")
+                raise RuntimeError(f"Slide {i}: contingut desbordat: {issues}")
             page.locator(".slide").screenshot(path=str(out/f"{i:02}.png"),animations="disabled")
         browser.close()
     (out/"informe.json").write_text(json.dumps({"total_plans":info["total"],"hook":info["hook"],"subtitol":info["subtitol"],"slides":len(slides),"grups":[{"nom":name,"ids":[a["id"] for a in items]} for name,items in groups]},ensure_ascii=False,indent=2),encoding="utf-8")
