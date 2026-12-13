@@ -97,7 +97,7 @@ def muntar(ed, mapa_dades, mapa_dir):
         for a in marcades:
             a["foto_destacada"] = True
     # Només descarreguem imatges que apareixen al document.
-    visuals = [a for a in dies if a["foto_destacada"]] + expos
+    visuals = [a for a in dies if a["foto_destacada"]] + expos + ed.get("destacats_portada", [])
     nd.precarrega_imatges(([ed["portada"][0]] if ed["portada"] else []) +
                           [a["imatges"][0] for a in visuals if a["imatges"]])
     ed["portada_uri"] = nd.imatge_data_uri(ed["portada"][0]) if ed["portada"] else None
@@ -131,7 +131,7 @@ def muntar(ed, mapa_dades, mapa_dir):
     for dia in sorted({a["dia"] for a in dies if a["dia"]}):
         del_dia = [a for a in dies if a["dia"] == dia]
         destacades = sorted([a for a in del_dia if a["foto_destacada"]],
-                             key=lambda a: (nd.minuts(a["hora"]), a["nom"]))
+                             key=lambda a: (a.get("ordre_destacat") is None, a.get("ordre_destacat") if a.get("ordre_destacat") is not None else 0, nd.minuts(a["hora"]), a["nom"]))
         resta = sorted([a for a in del_dia if not a["foto_destacada"]],
                        key=lambda a: (clau_cat(a), nd.minuts(a["hora"]), a["nom"]))
         ctx["n_dia"][dia] = len(del_dia)
@@ -255,6 +255,7 @@ def a_pdf(html, sortida_pdf):
               parseFloat(getComputedStyle(page).paddingBottom) - page.querySelector('.foot').getBoundingClientRect().height;
             const nextPage = () => {
               const next = section.cloneNode(true);
+              next.removeAttribute('id'); next.classList.add('continuacio');
               next.querySelector('.v2-body').replaceChildren();
               next.querySelector('.chip').textContent = 'Continuació · més plans del dia';
               page.after(next); page = next; body = next.querySelector('.v2-body');
@@ -286,6 +287,10 @@ def a_pdf(html, sortida_pdf):
             if (foot) foot.textContent = foot.textContent.replace(/ · \\d+$/, ' · '+(i+1));
           });
         }""")
+        # Verificar que la paginació no ha perdut ni duplicat activitats diàries.
+        ids = pg.locator(".v2-day [data-act]").evaluate_all("(els) => els.map(e=>e.dataset.act)")
+        if len(ids) != len(set(ids)):
+            raise RuntimeError("Activitats duplicades després de paginar")
         n_pag = pg.locator(".pg").count()
         # Aturem la publicació si alguna secció supera la seva pàgina.
         problemes = pg.evaluate("""() => Array.from(document.querySelectorAll('.pg')).map((p,i) => {
