@@ -322,6 +322,19 @@ def carregar_edicio(n, edicio_id=None, estat="Maquetant"):
     acts = [_activitat(p, llocs, llocs_entrades)
             for p in n.query(DS_ACTIVITATS, {"property": "Edició Primera Fila", "relation": {"contains": ed["id"]}})]
     dades["activitats"] = acts
+    # Selecció editorial futura, independent de la relació amb l’edició.
+    dades["proximament"] = []
+    if dades["fi"]:
+        futurs = n.query(DS_ACTIVITATS, {"and": [
+            {"property": "Pròximament", "checkbox": {"equals": True}},
+            {"property": "Data inici", "date": {"after": dades["fi"].isoformat()}}
+        ]})
+        ids_actuals = {a["id"] for a in acts}
+        dades["proximament"] = sorted(
+            [a for p in futurs if p["id"] not in ids_actuals
+             for a in [_activitat(p, llocs, llocs_entrades)]
+             if a["dia"] and a["dia"] > dades["fi"]],
+            key=lambda a: (a["dia"], minuts(a["hora"]), a["nom"], a["id"]))
     per_id = {a["id"]: a for a in acts}
     dades["destacats_portada"] = []
     vistos = set()
