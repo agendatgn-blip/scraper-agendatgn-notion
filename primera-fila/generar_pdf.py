@@ -96,13 +96,14 @@ def muntar(ed, mapa_dades, mapa_dir):
                            key=lambda a: (not bool(a["imatges"]), nd.minuts(a["hora"]), a["nom"], a["id"]))
         for a in marcades:
             a["foto_destacada"] = True
+    futurs = [] if "Pròximament" in amagar else [a for a in ed.get("proximament", []) if a["id"] not in ids_expos]
     # Només descarreguem imatges que apareixen al document.
-    visuals = [a for a in dies if a["foto_destacada"]] + expos + ed.get("destacats_portada", [])
+    visuals = [a for a in dies if a["foto_destacada"]] + expos + ed.get("destacats_portada", []) + futurs
     nd.precarrega_imatges(([ed["portada"][0]] if ed["portada"] else []) +
                           [a["imatges"][0] for a in visuals if a["imatges"]])
     ed["portada_uri"] = nd.imatge_data_uri(ed["portada"][0]) if ed["portada"] else None
     ids_visuals = {a["id"] for a in visuals}
-    for a in ed["activitats"] + expos:
+    for a in ed["activitats"] + expos + futurs:
         a["img"] = nd.imatge_data_uri(a["imatges"][0]) if a["id"] in ids_visuals and a["imatges"] else None
         a["hora_curta"] = a["hora"] or ""
     # Els enllaços de mapa existents es mantenen a la fitxa.
@@ -206,6 +207,11 @@ def muntar(ed, mapa_dades, mapa_dir):
             if "Llocs" not in amagar:
                 pagines.append(T.pagina_llocs(ctx, tros))
 
+    # Pròximament: quatre fitxes com a màxim per pàgina; no hi ha límit total.
+    trossos_futurs = repartir(futurs, 4)
+    for i, tros in enumerate(trossos_futurs, 1):
+        pagines.append(T.pagina_proximament(ctx, tros, i, len(trossos_futurs)))
+    print(f"Pròximament: {len(futurs)} activitats")
     # Secció comercial única, després de tots els continguts editorials.
     if ed.get("negoci") and "Negoci" not in amagar:
         b = ed["negoci"]
@@ -309,6 +315,15 @@ def a_pdf(html, sortida_pdf):
         avisos = pg.evaluate("""() => Array.from(document.querySelectorAll('.v2-feature-info,.cover-teaser-text')).filter(e => e.scrollHeight > e.clientHeight+3 || e.scrollWidth > e.clientWidth+3).map(e => e.textContent.trim().slice(0,120))""")
         if avisos:
             print("Avís: textos llargs a revisar:", avisos)
+        pg.evaluate("""() => {
+          for (const info of document.querySelectorAll('.proxim-info')) {
+            const title=info.querySelector('.proxim-title');
+            for(let i=0;i<8 && info.scrollHeight>info.clientHeight+1;i++)
+              title.style.fontSize=(parseFloat(getComputedStyle(title).fontSize)-1)+'px';
+          }
+        }""")
+        if pg.evaluate("() => Array.from(document.querySelectorAll('.proxim-info')).some(e=>e.scrollHeight>e.clientHeight+3)"):
+            raise RuntimeError("Text massa llarg a Pròximament: revisar el Títol curt PDF")
         n_pag = pg.locator(".pg").count()
         # Aturem la publicació si alguna secció supera la seva pàgina.
         problemes = pg.evaluate("""() => Array.from(document.querySelectorAll('.pg')).map((p,i) => {
