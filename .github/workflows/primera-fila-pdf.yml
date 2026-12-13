@@ -12,7 +12,7 @@ on:
         default: ""
 
 concurrency:
-  group: primera-fila-pdf
+  group: primera-fila-pdf-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -56,8 +56,14 @@ jobs:
           pip install -q -r requirements.txt
           python -m playwright install --with-deps chromium
 
+      - name: Generar PDF de prova (mai publicar)
+        if: steps.check.outputs.feina == 'true' && github.ref_name != 'main'
+        env:
+          EDICIO: ${{ inputs.edicio }}
+        run: python generar_pdf.py --edicio "${EDICIO:-4235d017-2af5-80ef-9d55-c52095142577}" --local
+
       - name: Generar el PDF
-        if: steps.check.outputs.feina == 'true'
+        if: steps.check.outputs.feina == 'true' && github.ref_name == 'main'
         env:
           EDICIO: ${{ inputs.edicio }}
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
