@@ -26,7 +26,7 @@ CSS = """
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;padding:54px 60px 48px;display:flex;flex-direction:column;gap:22px;background:#faf4e9}
 .brand{flex-shrink:0;font-size:30px;font-weight:800;letter-spacing:-1px;border-bottom:5px solid #1039ae;padding-bottom:15px;display:flex;justify-content:space-between;align-items:center}
 .brand small{font-size:20px;letter-spacing:2px}.brand b{border-bottom:7px solid #f50088}
-h1,h2,p{margin:0;min-width:0;overflow-wrap:anywhere}h1,h2{font-family:Anton,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.04}
+h1,h2,p{margin:0;min-width:0;overflow-wrap:anywhere}h1,h2{font-family:Anton,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.22}
 h1{flex-shrink:0;font-size:112px;letter-spacing:-1px}h2{flex-shrink:0;font-size:76px}.pink{color:#d60072}
 .kicker{flex-shrink:0;font-size:25px;font-weight:800;letter-spacing:3px}.subtitle{flex-shrink:0;font-size:38px;line-height:1.1;font-weight:800;border-left:15px solid #f50088;padding-left:22px}
 .hero{flex:1 1 0;min-height:0;position:relative;overflow:hidden;background:#1039ae;clip-path:polygon(0 2%,13% 0,27% 2%,40% 0,60% 2%,75% 0,100% 1%,100% 98%,87% 100%,70% 98%,54% 100%,35% 98%,17% 100%,0 98%)}
@@ -101,9 +101,10 @@ def render(ed,out):
             page.evaluate("document.fonts.ready")
             page.evaluate("""() => {
               for(const el of document.querySelectorAll('h1,h2')){
-                const min=el.tagName==='H1'?68:48;
-                while((el.scrollWidth>el.clientWidth+1 || el.getBoundingClientRect().height>340) && parseFloat(getComputedStyle(el).fontSize)>min)
+                const min=el.tagName==='H1'?58:40;
+                while((el.scrollWidth>el.clientWidth+1 || el.scrollHeight>el.clientHeight+3 || el.getBoundingClientRect().height>340) && parseFloat(getComputedStyle(el).fontSize)>min)
                   el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)-2)+'px';
+                if(el.scrollHeight>el.clientHeight+3) el.style.paddingBottom=(el.scrollHeight-el.clientHeight+4)+'px';
               }
               for(const info of document.querySelectorAll('.event-info')){
                 const t=info.querySelector('.event-title');
