@@ -86,7 +86,7 @@ def muntar(ed, mapa_dades, mapa_dir):
                                              {a["id"] for a in ed["activitats"] if nd.es_expo_llarga(a)})
     print(f"Exposicions obertes aquesta setmana: {len(expos)}")
 
-    # Només tres destacades amb fotografia per dia: la resta conserva la fitxa textual.
+    # Totes les activitats marcades com a destacades tenen fitxa visual, sense límit diari.
     # No es modifica el checkbox de Notion.
     for a in ed["activitats"]:
         a["foto_destacada"] = False
@@ -94,7 +94,7 @@ def muntar(ed, mapa_dades, mapa_dir):
     for dia in {a["dia"] for a in dies}:
         marcades = sorted([a for a in dies if a["dia"] == dia and a["destacada"]],
                            key=lambda a: (not bool(a["imatges"]), nd.minuts(a["hora"]), a["nom"], a["id"]))
-        for a in marcades[:3]:
+        for a in marcades:
             a["foto_destacada"] = True
     # Només descarreguem imatges que apareixen al document.
     visuals = [a for a in dies if a["foto_destacada"]] + expos
