@@ -162,6 +162,77 @@ a { color:inherit; text-decoration:none; }
 .v2-day.continuacio .stamp { width:64px;height:64px; }
 .v2-day.continuacio .stamp b { font-size:28px!important; }
 .v2-day.continuacio .stamp small { font-size:8px; }
+
+/* 2.2: proporcions de les maquetes de referència (794 × 992 CSS px). */
+:root { --blau:#1039AE; --rosa:#F50088; --groc:#FFD600; --crema:#FAF4E9; --tinta:#123078; --magenta:#D60072; }
+.pg.cover-v21 { padding:12px 30px 24px; gap:0; }
+.cover-top { height:34px;gap:22px; padding:0 12px; }
+.cover-top b { font-size:20px;letter-spacing:-.7px;border-bottom:5px solid var(--rosa);line-height:1; }
+.cover-top span { border-left:2px solid var(--blau);padding-left:22px;font-size:10px;letter-spacing:2px; }
+.cover-mast { margin-top:17px;margin-left:6px; height:121px; font-size:112px;line-height:1.04;letter-spacing:0;border-left:19px solid var(--rosa);padding-left:17px;text-shadow:5px 5px 0 var(--rosa);flex-shrink:0; }
+.cover-sub { height:25px;font-size:12px;letter-spacing:3.1px;padding-left:28px; }
+.cover-date { height:53px;min-height:53px;margin:12px 0 0;flex-shrink:0; }
+.cover-date b { font-size:29px;font-weight:800;line-height:1.1;padding:10px 22px; }
+.cover-date strong { font-size:43px;line-height:1.08;min-width:126px;text-align:center;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);padding:3px 14px 3px 25px; }
+.cover-tags { height:32px;margin-top:12px;flex-shrink:0;align-items:center; }
+.cover-tags span { display:flex;align-items:center;gap:7px;justify-content:center;padding:4px 11px;font-size:12px; }
+.cover-tags svg { width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+.cover-stage { flex:1;min-height:0;margin:13px -4px 12px;gap:15px; }
+.cover-main { width:68%; }
+.cover-main:before { width:84%; top:5%;left:8%; }
+.cover-main img { object-fit:contain; }
+.cover-side { gap:15px; justify-content:space-evenly; padding:8px 8px 8px 0; }
+.cover-teaser { flex:0 0 30%;height:30%;max-height:none;min-height:0;transform:skewX(-7deg);border:0;background:transparent; }
+.cover-teaser:nth-child(2) { transform:skewX(-7deg); }
+.cover-teaser .media { height:61%;min-height:0;background:var(--blau);overflow:hidden; }
+.cover-teaser:first-child .media { background:var(--rosa); }
+.cover-teaser .media img { filter:grayscale(1) contrast(1.25) brightness(1.05);mix-blend-mode:screen;transform:skewX(7deg) scale(1.13); }
+.cover-teaser-text { position:relative;border:2px solid var(--blau);border-top:0;flex:1;padding:10px 11px 5px;gap:2px; }
+.cover-teaser-text b { margin-top:-24px;position:relative;font-size:21px;font-weight:800;font-style:italic;line-height:.98;padding:4px 9px;max-width:100%; }
+.cover-teaser-text span { font-size:12px;line-height:1.12;font-style:italic;font-weight:800; }
+.cover-bottom { flex-shrink:0;height:65px;font-size:46px;line-height:1.25;padding-top:6px; }
+.cover-slogan { flex-shrink:0;font-size:15px;letter-spacing:3px;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);padding:8px 28px; }
+.pg.v2-day { padding:12px 24px 19px; gap:10px; }
+.v2-day .cover-top { margin:0 12px; }
+.v2-day .hdr { height:145px;gap:16px; }
+.v2-day .hdr .bar { width:19px;height:137px; }
+.v2-day .hdr .big { font-family:Anton,sans-serif;font-size:92px!important;line-height:1.08;text-shadow:5px 5px var(--rosa); }
+.v2-day .chip { font-size:23px;font-style:italic;padding:3px 17px;clip-path:polygon(2% 0,100% 0,97% 100%,0 100%); }
+.v2-day .stamp { width:151px;height:151px;transform:rotate(-9deg); }
+.v2-day .stamp b { font-size:74px!important; }
+.v2-day .stamp small { font-size:16px; }
+.v2-body { gap:15px; }
+.v21-hero { height:286px;min-height:286px;max-height:286px;padding:8px;border:2.5px solid var(--blau);gap:10px; }
+.v21-hero .media { width:49%;height:100%;min-height:0;border-radius:4px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%); }
+.v21-hero .v2-feature-info { padding:0 5px 3px 0;gap:6px;justify-content:flex-start; }
+.v21-hero .v2-title { font-size:24px;line-height:1.02; }
+.v21-hero .hora { font-size:20px; }
+.v21-hero .cat { font-size:12px; }
+.v21-blurb { font-size:14px;line-height:1.2; }
+.v21-pair { gap:12px; }
+.v21-small { height:184px;min-height:184px;max-height:184px;padding:7px;gap:9px;border:2px solid var(--blau); }
+.v21-small .media { width:42%;height:auto;aspect-ratio:4/5;align-self:center;border-radius:4px; }
+.v21-small .v2-feature-info { padding:0;gap:5px; }
+.v21-small .v2-title { font-size:16px;line-height:1.05; }
+.v21-small .hora { font-size:14px; }
+.v21-small .cat { font-size:10px; }
+.v21-small .v2-meta { font-size:12px;line-height:1.15; }
+.v2-feature .v2-meta { margin-top:auto; }
+.v2-feature .v2-meta b { display:inline-block;background:var(--rosa);color:white;padding:2px 6px;font-weight:800; }
+.v2-feature .hora { border-radius:3px; }
+.v2-feature .cat { border-radius:2px; }
+.v2-feature .media img { filter:none;mix-blend-mode:normal; }
+.v2-category { font-size:14px;padding:2px 0;border-bottom:2px solid var(--rosa); }
+.v2-event { padding:4px 0; }
+.v2-day .v2-body:has(.v2-event) { gap:6px; }
+.v2-day .foot { font-size:10px;margin-top:auto; }
+.v2-day.continuacio .hdr { height:64px; }
+.v2-day.continuacio .hdr .bar { height:64px; }
+.v2-day.continuacio .hdr .big { font-size:42px!important; }
+.v2-day.continuacio .chip { font-size:13px; }
+.v2-day.continuacio .stamp { width:64px;height:64px; }
+.v2-day.continuacio .stamp b { font-size:28px!important; }
+.v2-day.continuacio .stamp small { font-size:8px; }
 """
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Anton&'
@@ -214,6 +285,17 @@ def media(img, h=None, w=None, cat=""):
 
 
 # ---------------------------------------------------------------- 1 · portada
+def icona_portada(n):
+    formes = [
+        '<path d="M3 7l17-4 2 6c-4 1-3 5 1 4l1 5-17 4-2-6c4-1 3-5-1-4z"/>',
+        '<path d="M9 18V5l12-3v13M9 8l12-3"/><ellipse cx="5" cy="18" rx="4" ry="3"/><ellipse cx="17" cy="15" rx="4" ry="3"/>',
+        '<circle cx="12" cy="6" r="3"/><circle cx="4" cy="10" r="2"/><circle cx="20" cy="10" r="2"/><path d="M7 22v-6a5 5 0 0110 0v6M1 22v-5a3 3 0 014-3M23 22v-5a3 3 0 00-4-3"/>',
+        '<rect x="2" y="3" width="20" height="18" rx="1"/><circle cx="8" cy="9" r="2"/><path d="M3 19l7-7 4 4 4-5 4 5"/>',
+        '<path d="M20 9c0 6-8 13-8 13S4 15 4 9a8 8 0 1116 0z"/><circle cx="12" cy="9" r="3"/>'
+    ]
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + formes[n] + '</svg>'
+
+
 def portada(ctx, ed):
     img = ed.get("portada_uri")
     estil = ed.get("estil_portada", "Automàtic")
@@ -238,7 +320,7 @@ def portada(ctx, ed):
 <div class="cover-mast">PRIMERA FILA</div>
 <div class="cover-sub">EL NEWSLETTER DE L’AGENDA NO OFICIAL DE TARRAGONA</div>
 <div class="cover-date"><b>{e(ctx["dates"])}</b><strong>{e(str(ed["numero"]))}</strong></div>
-<div class="cover-tags"><span>CULTURA</span><span>MÚSICA</span><span>FAMÍLIA</span><span>EXPOSICIONS</span><span>PLANS</span></div>
+<div class="cover-tags">{''.join(f'<span>{icona_portada(i)}{nom}</span>' for i, nom in enumerate(["CULTURA","MÚSICA","FAMÍLIA","EXPOSICIONS","PLANS"]))}</div>
 <div class="cover-stage{' solo' if not cards else ''}"><div class="cover-main">{foto}</div><div class="cover-side">{''.join(cards)}</div></div>
 <div class="cover-bottom">DIJOUS · DIVENDRES · CAP DE SETMANA</div>
 <div class="cover-slogan">ESTIMA LA CULTURA · ESTIMA TARRAGONA</div></section>"""
@@ -371,7 +453,6 @@ def pagina_dia(ctx, dia, acts, continuacio, nums):
     resta = [a for a in acts if not a.get("foto_destacada")]
     files = []
     if destacades:
-        files.append('<div class="v2-label">ELS PLANS DESTACATS DEL DIA</div>')
         files.append(fitxa_destacada(destacades[0], nums, principal=True))
         for i in range(1, len(destacades), 2):
             cards = "".join(fitxa_destacada(a, nums) for a in destacades[i:i+2])
@@ -387,7 +468,7 @@ def pagina_dia(ctx, dia, acts, continuacio, nums):
         files.append(fila_dia(a, nums))
     chip = f"{ctx['n_dia'][dia]} activitats d’oci i cultura"
     return f"""<section class="pg v2-day" data-day="{dia.isoformat()}" id="dia-{dia.isoformat()}">
-<div class="cats">AGENDA TGN · ESPECTACLES / EXPOS / MÚSICA / TEATRE / CINEMA / PLANS</div>
+<div class="cover-top"><b>AgendaTGN</b><span>ESPECTACLES / EXPOS / MÚSICA / TEATRE / CINEMA / PLANS</span></div>
 {capcalera(DIES[dia.weekday()], chip, str(dia.day), MESOS[dia.month - 1].upper(), mida=59)}
 <div class="v2-body">{''.join(files)}</div>
 {peu(ctx)}</section>"""
