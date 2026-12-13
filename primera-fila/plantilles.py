@@ -233,6 +233,16 @@ a { color:inherit; text-decoration:none; }
 .v2-day.continuacio .stamp { width:64px;height:64px; }
 .v2-day.continuacio .stamp b { font-size:28px!important; }
 .v2-day.continuacio .stamp small { font-size:8px; }
+
+/* 2.2.1: tres destacats de portada més petits, equilibrats i sense solapaments. */
+.cover-side { gap:12px; padding:14px 13px 14px 6px; justify-content:center; }
+.cover-teaser { flex:0 0 29%; height:29%; width:94%; align-self:center; min-height:0; transform:skewX(-5deg); }
+.cover-teaser:nth-child(2) { transform:skewX(-5deg); }
+.cover-teaser .media { height:49%; min-height:0; flex-shrink:0; }
+.cover-teaser .media img { transform:skewX(5deg) scale(1.09); }
+.cover-teaser-text { min-height:0; padding:6px 8px 5px; gap:4px; }
+.cover-teaser-text b { margin-top:-14px; font-size:14px; line-height:1.04; padding:3px 5px; overflow-wrap:anywhere; }
+.cover-teaser-text span { font-size:10px; line-height:1.13; }
 """
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Anton&'
