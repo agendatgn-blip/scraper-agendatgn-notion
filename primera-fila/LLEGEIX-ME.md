@@ -21,7 +21,7 @@ python generar_pdf.py --edicio "URL de l'edició" --local
 
 
 ## Primera Fila 2.0 — prova segura
-Format 210 × 262,5 mm (4:5). Fins a 3 destacades per dia, prioritzant les que tenen imatge i l'ordre horari. La resta s'agrupa per Categoria, hora ascendent. Publicitat agrupada al final. No es canvien els camps de Notion. Preus absents: per confirmar.
+Format 210 × 262,5 mm (4:5). Totes les activitats marcades com a Destacada a Notion, sense límit diari, amb fotografia original quan estigui disponible i en ordre horari. Si falta la fotografia, es manté la fitxa destacada i cal revisar la imatge a Notion. La resta s'agrupa per Categoria, hora ascendent. Publicitat agrupada al final. No es canvien els camps de Notion. Preus absents: per confirmar.
 
 ```bash
 python generar_pdf.py --edicio 4235d017-2af5-80ef-9d55-c52095142577 --local
