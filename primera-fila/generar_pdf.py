@@ -244,6 +244,7 @@ def a_pdf(html, sortida_pdf):
         except Exception as e:  # noqa: BLE001
             print(f"Avís: no s'ha confirmat l'ajust d'imatges ({e!r})")
         pg.wait_for_timeout(1500)
+        ids_abans = pg.locator(".v2-day [data-act]").evaluate_all("(els) => els.map(e=>e.dataset.act)")
         # Paginació real de les llistes: cap activitat es retalla.
         pg.evaluate("""() => {
           for (const section of Array.from(document.querySelectorAll('.v2-day'))) {
@@ -289,8 +290,25 @@ def a_pdf(html, sortida_pdf):
         }""")
         # Verificar que la paginació no ha perdut ni duplicat activitats diàries.
         ids = pg.locator(".v2-day [data-act]").evaluate_all("(els) => els.map(e=>e.dataset.act)")
-        if len(ids) != len(set(ids)):
-            raise RuntimeError("Activitats duplicades després de paginar")
+        if sorted(ids) != sorted(ids_abans) or len(ids) != len(set(ids)):
+            raise RuntimeError("Activitats perdudes o duplicades després de paginar")
+        # Ajustar només tipografia en títols llargs, mai estirar la retícula.
+        pg.evaluate("""() => {
+          for (const card of document.querySelectorAll('.v2-feature')) {
+            const info=card.querySelector('.v2-feature-info'), title=card.querySelector('.v2-title');
+            const desc=card.querySelector('.v21-blurb');
+            for (let i=0;i<12 && info.scrollHeight>info.clientHeight+1;i++) {
+              const size=parseFloat(getComputedStyle(title).fontSize);
+              if(size>12) title.style.fontSize=(size-1)+'px';
+              else if(desc && parseFloat(getComputedStyle(desc).fontSize)>10)
+                desc.style.fontSize=(parseFloat(getComputedStyle(desc).fontSize)-1)+'px';
+              else break;
+            }
+          }
+        }""")
+        avisos = pg.evaluate("""() => Array.from(document.querySelectorAll('.v2-feature-info,.cover-teaser-text')).filter(e => e.scrollHeight > e.clientHeight+3 || e.scrollWidth > e.clientWidth+3).map(e => e.textContent.trim().slice(0,120))""")
+        if avisos:
+            print("Avís: textos llargs a revisar:", avisos)
         n_pag = pg.locator(".pg").count()
         # Aturem la publicació si alguna secció supera la seva pàgina.
         problemes = pg.evaluate("""() => Array.from(document.querySelectorAll('.pg')).map((p,i) => {
